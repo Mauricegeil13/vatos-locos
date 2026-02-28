@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vatos Locos - Mitglieder</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            min-height: 100vh;
+            color: #fff;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 0;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            color: #ff6600;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            text-shadow: 0 0 20px rgba(255, 102, 0, 0.5);
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #888;
+            font-size: 1.1rem;
+            letter-spacing: 3px;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            color: #ff6600;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ff6600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .login-box {
+            max-width: 400px;
+            margin: 100px auto;
+            background: #2a2a2a;
+            padding: 40px;
+            border-radius: 10px;
+            border-left: 4px solid #ff6600;
+            text-align: center;
+        }
+        
+        .login-title {
+            font-size: 1.5rem;
+            color: #ff6600;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+        
+        .login-subtitle {
+            color: #aaa;
+            margin-bottom: 25px;
+            font-size: 0.9rem;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        .form-group input, 
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            background: #333;
+            border: 1px solid #444;
+            border-radius: 5px;
+            color: #fff;
+            font-size: 1rem;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #ff6600;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: background 0.3s, transform 0.2s;
+            width: 100%;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn-add {
+            background: #ff6600;
+            color: #fff;
+        }
+        
+        .btn-add:hover {
+            background: #e65c00;
+        }
+        
+        .btn-settings {
+            background: #333;
+            color: #fff;
+            margin-top: 15px;
+        }
+        
+        .btn-settings:hover {
+            background: #444;
+        }
+        
+        .btn-logout {
+            background: #c0392b;
+            color: #fff;
+            width: auto;
+            padding: 8px 20px;
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+        }
+        
+        .btn-logout:hover {
+            background: #a93226;
+        }
+        
+        .btn-small {
+            padding: 8px 15px;
+            font-size: 0.85rem;
+            width: auto;
+        }
+        
+        .btn-edit {
+            background: #ff6600;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: bold;
+            padding: 8px 15px;
+        }
+        
+        .btn-edit:hover {
+            background: #e65c00;
+        }
+        
+        .btn-delete {
+            background: #444;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: bold;
+            padding: 8px 15px;
+        }
+        
+        .btn-delete:hover {
+            background: #c0392b;
+        }
+        
+        .add-member-form {
+            background: #2a2a2a;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-left: 4px solid #ff6600;
+        }
+        
+        .form-title {
+            font-size: 1.2rem;
+            color: #ff6600;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+        
+        .member-list {
+            margin-bottom: 50px;
+        }
+        
+        .member-row {
+            display: flex;
+            align-items: center;
+            background: #2a2a2a;
+            padding: 20px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border-left: 4px solid #ff6600;
+            transition: background 0.3s;
+        }
+        
+        .member-row:hover {
+            background: #333;
+        }
+        
+        .member-number {
+            width: 40px;
+            height: 40px;
+            background: #ff6600;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+        
+        .member-details {
+            flex: 1;
+        }
+        
+        .member-name {
+            font-size: 1.3rem;
+            color: #fff;
+            margin-bottom: 5px;
+        }
+        
+        .member-info {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .member-age {
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        .member-rank {
+            color: #ff6600;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+        
+        .member-actions {
+            display: flex;
+            gap: 10px;
+            margin-left: 20px;
+        }
+        
+        .rank-list {
+            background: #2a2a2a;
+            border-radius: 10px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+        
+        .rank-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            margin-bottom: 10px;
+            background: #333;
+            border-radius: 8px;
+        }
+        
+        .rank-number {
+            width: 30px;
+            height: 30px;
+            background: #ff6600;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+        
+        .rank-name {
+            font-weight: bold;
+            color: #ff6600;
+            text-transform: uppercase;
+        }
+        
+        .rank-desc {
+            color: #888;
+            font-size: 0.9rem;
+            text-align: right;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 50px;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: #2a2a2a;
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            border-left: 4px solid #ff6600;
+        }
+        
+        .modal-title {
+            font-size: 1.5rem;
+            color: #ff6600;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+        
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+        
+        .btn-cancel {
+            background: #444;
+            color: #fff;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+        }
+        
+        .btn-cancel:hover {
+            background: #555;
+        }
+        
+        .btn-save {
+            background: #ff6600;
+            color: #fff;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+        }
+        
+        .btn-save:hover {
+            background: #e65c00;
+        }
+        
+        .link-box {
+            background: #333;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            text-align: left;
+        }
+        
+        .link-box label {
+            display: block;
+            color: #aaa;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+        
+        .link-input {
+            width: 100%;
+            padding: 10px;
+            background: #222;
+            border: 1px solid #444;
+            border-radius: 5px;
+            color: #ff6600;
+            font-family: monospace;
+            font-size: 0.85rem;
+        }
+        
+        .copy-btn {
+            background: #ff6600;
+            color: #fff;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            margin-top: 10px;
+        }
+        
+        .copy-btn:hover {
+            background: #e65c00;
+        }
+        
+        .user-info {
+            background: #333;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .user-info span {
+            color: #ff6600;
+            font-weight: bold;
+        }
+        
+        .user-list {
+            margin-bottom: 30px;
+        }
+        
+        .user-row {
+            display: flex;
+            align-items: center;
+            background: #2a2a2a;
+            padding: 15px 20px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border-left: 4px solid #ff6600;
+        }
+        
+        .user-details {
+            flex: 1;
+        }
+        
+        .user-name {
+            font-size: 1.1rem;
+            color: #fff;
+            margin-bottom: 3px;
+        }
+        
+        .user-role {
+            color: #aaa;
+            font-size: 0.85rem;
+        }
+        
+        .user-role.admin {
+            color: #e74c3c;
+        }
+        
+        .user-role.editor {
+            color: #f39c12;
+        }
+        
+        .user-role.viewer {
+            color: #3498db;
+        }
+        
+        .user-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .tab {
+            padding: 10px 20px;
+            background: #333;
+            border: none;
+            border-radius: 5px;
+            color: #fff;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .tab.active {
+            background: #ff6600;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .form-row {
+                flex-direction: column;
+            }
+            
+            .member-row {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .member-actions {
+                margin-left: 0;
+                margin-top: 15px;
+                width: 100%;
+            }
+            
+            .btn-edit, .btn-delete {
+                flex: 1;
+                text-align: center;
+            }
+            
+            .rank-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .rank-desc {
+                text-align: center;
+                margin-top: 5px;
+            }
+            
+            .user-row {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .user-actions {
+                margin-top: 10px;
+                width: 100%;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Login Screen -->
+        <div id="loginScreen" class="login-box">
+            <div class="login-title">Vatos Locos</div>
+            <div class="login-subtitle">Mitglieder-Liste - Anmeldung</div>
+            <div class="form-group">
+                <label for="loginUsername">Benutzername:</label>
+                <input type="text" id="loginUsername" placeholder="Benutzername...">
+            </div>
+            <div class="form-group">
+                <label for="loginPassword">Passwort:</label>
+                <input type="password" id="loginPassword" placeholder="Passwort...">
+            </div>
+            <button class="btn btn-add" onclick="login()">Einloggen</button>
+            <p id="loginError" style="color: #e74c3c; margin-top: 15px; display: none;">Benutzername oder Passwort falsch!</p>
+            
+            <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #444;">
+                <button class="btn btn-settings" onclick="showRegisterModal()">Account erstellen</button>
+            </div>
+        </div>
+        
+        <!-- Register Modal -->
+        <div class="modal" id="registerModal">
+            <div class="modal-content">
+                <div class="modal-title">Account erstellen</div>
+                <div class="form-group">
+                    <label for="regUsername">Benutzername:</label>
+                    <input type="text" id="regUsername" placeholder="Benutzername...">
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Passwort:</label>
+                    <input type="password" id="regPassword" placeholder="Passwort...">
+                </div>
+                <div class="form-group">
+                    <label for="regRole">Rolle:</label>
+                    <select id="regRole">
+                        <option value="viewer">Viewer (Nur anschauen)</option>
+                        <option value="editor">Editor (Bearbeiten)</option>
+                        <option value="admin">Admin (Alles)</option>
+                    </select>
+                </div>
+                <p style="color: #888; font-size: 0.85rem; margin-bottom: 15px;">
+                    Hinweis: Der erste Account wird automatisch Admin.
+                </p>
+                <div class="modal-actions">
+                    <button class="btn-cancel" onclick="closeRegisterModal()">Abbrechen</button>
+                    <button class="btn-save" onclick="register()">Erstellen</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div id="mainContent" class="hidden">
+            <header>
+                <h1>Vatos Locos</h1>
+                <p class="subtitle">Mitglieder Liste</p>
+            </header>
+            
+            <div class="user-info">
+                Angemeldet als: <span id="userDisplayName">User</span> 
+                (<span id="userDisplayRole">Rolle</span>)
+            </div>
+            
+            <button class="btn btn-logout" onclick="logout()">Ausloggen</button>
+            
+            <!-- Tabs -->
+            <div class="tabs" id="adminTabs" style="display: none;">
+                <button class="tab active" onclick="showTab('members')">Mitglieder</button>
+                <button class="tab" onclick="showTab('users')">Benutzer</button>
+                <button class="tab" onclick="showTab('settings')">Einstellungen</button>
+            </div>
+            
+            <!-- Members Tab -->
+            <div id="membersTab" class="tab-content active">
+                <section>
+                    <h2 class="section-title">Mitglied hinzufügen</h2>
+                    <div class="add-member-form">
+                        <div class="form-title">Neues Mitglied</div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="memberName">Name</label>
+                                <input type="text" id="memberName" placeholder="Name eingeben...">
+                            </div>
+                            <div class="form-group">
+                                <label for="memberAge">Alter</label>
+                                <input type="number" id="memberAge" placeholder="Alter" min="18" max="99">
+                            </div>
+                            <div class="form-group">
+                                <label for="memberRank">Rang</label>
+                                <select id="memberRank">
+                                    <option value="Campana">Campana</option>
+                                    <option value="Recluta">Recluta</option>
+                                    <option value="Gatillero">Gatillero</option>
+                                    <option value="Sicario">Sicario</option>
+                                    <option value="Operador">Operador</option>
+                                    <option value="Encargado">Encargado</option>
+                                    <option value="Jefe de Plaza">Jefe de Plaza</option>
+                                    <option value="Teniente">Teniente</option>
+                                    <option value="Comandante">Comandante</option>
+                                    <option value="Segundo">Segundo</option>
+                                    <option value="Co Patrón">Co Patrón</option>
+                                    <option value="El Patrón">El Patrón</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button class="btn btn-add" onclick="addMember()">Mitglied hinzufügen</button>
+                    </div>
+                </section>
+                
+                <section class="member-list">
+                    <h2 class="section-title">Aktive Mitglieder</h2>
+                    <div id="membersContainer"></div>
+                </section>
+            </div>
+            
+            <!-- Users Tab (Admin only) -->
+            <div id="usersTab" class="tab-content">
+                <section>
+                    <h2 class="section-title">Benutzer verwalten</h2>
+                    <button class="btn btn-add" style="width: auto; margin-bottom: 20px;" onclick="showRegisterModal()">+ Benutzer hinzufügen</button>
+                    <div id="usersContainer"></div>
+                </section>
+            </div>
+            
+            <!-- Settings Tab (Admin only) -->
+            <div id="settingsTab" class="tab-content">
+                <section>
+                    <h2 class="section-title">Einstellungen</h2>
+                    
+                    <div class="link-box">
+                        <label>Öffentlicher Link (Nur anschauen):</label>
+                        <input type="text" id="shareLink" class="link-input" readonly>
+                        <button class="copy-btn" onclick="copyLink()">Link kopieren</button>
+                    </div>
+                    
+                    <div style="margin-top: 20px;">
+                        <button class="btn btn-delete" onclick="clearAllData()">Alle Daten löschen</button>
+                        <p style="color: #888; margin-top: 10px; font-size: 0.85rem;">
+                            Warnung: Dies löscht alle Mitglieder und Benutzer!
+                        </p>
+                    </div>
+                </section>
+            </div>
+            
+            <!-- View Only Tab -->
+            <div id="viewTab" class="tab-content">
+                <section class="member-list">
+                    <h2 class="section-title">Aktive Mitglieder</h2>
+                    <div id="viewMembersContainer"></div>
+                </section>
+            </div>
+            
+            <section class="rank-list">
+                <h2 class="section-title">Rang Hierarchie</h2>
+                
+                <div class="rank-item"><span class="rank-number">1</span><span class="rank-name">El Patrón</span><span class="rank-desc">Oberster Anführer</span></div>
+                <div class="rank-item"><span class="rank-number">2</span><span class="rank-name">Co Patrón</span><span class="rank-desc">Kartellboss</span></div>
+                <div class="rank-item"><span class="rank-number">3</span><span class="rank-name">Segundo</span><span class="rank-desc">Rechte Hand des Bosses</span></div>
+                <div class="rank-item"><span class="rank-number">4</span><span class="rank-name">Comandante</span><span class="rank-desc">Führt mehrere Gebiete</span></div>
+                <div class="rank-item"><span class="rank-number">5</span><span class="rank-name">Teniente</span><span class="rank-desc">Höherer Offizier</span></div>
+                <div class="rank-item"><span class="rank-number">6</span><span class="rank-name">Jefe de Plaza</span><span class="rank-desc">Kontrolliert eine Stadt/Zone</span></div>
+                <div class="rank-item"><span class="rank-number">7</span><span class="rank-name">Encargado</span><span class="rank-desc">Verantwortlich für ein Gebiet</span></div>
+                <div class="rank-item"><span class="rank-number">8</span><span class="rank-name">Operador</span><span class="rank-desc">Organisiert Deals & Transporte</span></div>
+                <div class="rank-item"><span class="rank-number">9</span><span class="rank-name">Sicario</span><span class="rank-desc">Auftragskiller / Vollstrecker</span></div>
+                <div class="rank-item"><span class="rank-number">10</span><span class="rank-name">Gatillero</span><span class="rank-desc">Bewaffneter Soldat</span></div>
+                <div class="rank-item"><span class="rank-number">11</span><span class="rank-name">Recluta</span><span class="rank-desc">Neuling im Kartell</span></div>
+                <div class="rank-item"><span class="rank-number">12</span><span class="rank-name">Campana</span><span class="rank-desc">Wachposten / Ausguck</span></div>
+            </section>
+            
+            <footer>
+                <p>© Vatos Locos - FiveM Mafia Roleplay</p>
+            </footer>
+        </div>
+    </div>
+    
+    <!-- Edit Modal -->
+    <div class="modal" id="editModal">
+        <div class="modal-content">
+            <div class="modal-title">Mitglied bearbeiten</div>
+            <input type="hidden" id="editMemberId">
+            <div class="form-row" style="flex-direction: column;">
+                <div class="form-group">
+                    <label for="editName">Name</label>
+                    <input type="text" id="editName" placeholder="Name eingeben...">
+                </div>
+                <div class="form-group">
+                    <label for="editAge">Alter</label>
+                    <input type="number" id="editAge" placeholder="Alter" min="18" max="99">
+                </div>
+                <div class="form-group">
+                    <label for="editRank">Rang</label>
+                    <select id="editRank">
+                        <option value="Campana">Campana</option>
+                        <option value="Recluta">Recluta</option>
+                        <option value="Gatillero">Gatillero</option>
+                        <option value="Sicario">Sicario</option>
+                        <option value="Operador">Operador</option>
+                        <option value="Encargado">Encargado</option>
+                        <option value="Jefe de Plaza">Jefe de Plaza</option>
+                        <option name="Teniente">Teniente</option>
+                        <option value="Comandante">Comandante</option>
+                        <option value="Segundo">Segundo</option>
+                        <option value="Co Patrón">Co Patrón</option>
+                        <option value="El Patrón">El Patrón</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-cancel" onclick="closeModal()">Abbrechen</button>
+                <button class="btn-save" onclick="saveMember()">Speichern</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Edit User Modal -->
+    <div class="modal" id="editUserModal">
+        <div class="modal-content">
+            <div class="modal-title">Benutzer bearbeiten</div>
+            <input type="hidden" id="editUserId">
+            <div class="form-group">
+                <label for="editUserUsername">Benutzername:</label>
+                <input type="text" id="editUserUsername" readonly>
+            </div>
+            <div class="form-group">
+                <label for="editUserRole">Rolle:</label>
+                <select id="editUserRole">
+                    <option value="viewer">Viewer (Nur anschauen)</option>
+                    <option value="editor">Editor (Bearbeiten)</option>
+                    <option value="admin">Admin (Alles)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="editUserPassword">Neues Passwort (leer = behalten):</label>
+                <input type="password" id="editUserPassword" placeholder="Neues Passwort...">
+            </div>
+            <div class="modal-actions">
+                <button class="btn-cancel" onclick="closeUserModal()">Abbrechen</button>
+                <button class="btn-save" onclick="saveUser()">Speichern</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Check URL for access code
+        const urlParams = new URLSearchParams(window.location.search);
+        const accessCode = urlParams.get('code');
+        
+        // Data
+        let users = JSON.parse(localStorage.getItem('vatosLocosUsers')) || [];
+        let members = JSON.parse(localStorage.getItem('vatosLocosMembers')) || [
+            { id: 1, name: "Carlos 'El Toro' Martinez", age: 32, rank: "Patrón" },
+            { id: 2, name: "Miguel 'El Fantasma' Rodriguez", age: 28, rank: "Segundo" },
+            { id: 3, name: "Roberto 'La Sombra' Garcia", age: 35, rank: "Comandante" },
+            { id: 4, name: "Juan 'El Cuervo' Lopez", age: 29, rank: "Teniente" },
+            { id: 5, name: "Antonio 'El Lobo' Sanchez", age: 26, rank: "Jefe de Plaza" }
+        ];
+        
+        let nextMemberId = parseInt(localStorage.getItem('vatosLocosNextMemberId')) || 6;
+        let currentUser = null;
+        
+        // Save functions
+        function saveData() {
+            localStorage.setItem('vatosLocosUsers', JSON.stringify(users));
+            localStorage.setItem('vatosLocosMembers', JSON.stringify(members));
+            localStorage.setItem('vatosLocosNextMemberId', nextMemberId.toString());
+        }
+        
+        // Initialize
+        function init() {
+            const baseUrl = window.location.href.split('?')[0];
+            document.getElementById('shareLink').value = baseUrl + '?code=view';
+            
+            if (accessCode === 'view') {
+                document.getElementById('loginScreen').classList.add('hidden');
+                document.getElementById('mainContent').classList.remove('hidden');
+                showTab('view');
+                renderViewMembers();
+            } else {
+                const savedUser = localStorage.getItem('vatosLocosCurrentUser');
+                if (savedUser) {
+                    currentUser = JSON.parse(savedUser);
+                    showMainContent();
+                } else {
+                    document.getElementById('loginScreen').classList.remove('hidden');
+                }
+            }
+        }
+        
+        // Login
+        function login() {
+            const username = document.getElementById('loginUsername').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            
+            const user = users.find(u => u.username === username && u.password === password);
+            
+            if (user) {
+                currentUser = user;
+                localStorage.setItem('vatosLocosCurrentUser', JSON.stringify(user));
+                document.getElementById('loginScreen').classList.add('hidden');
+                showMainContent();
+            } else {
+                document.getElementById('loginError').style.display = 'block';
+            }
+        }
+        
+        // Logout
+        function logout() {
+            localStorage.removeItem('vatosLocosCurrentUser');
+            currentUser = null;
+            window.location.href = window.location.href.split('?')[0];
+        }
+        
+        // Show main content based on role
+        function showMainContent() {
+            document.getElementById('loginScreen').classList.add('hidden');
+            document.getElementById('mainContent').classList.remove('hidden');
+            
+            document.getElementById('userDisplayName').textContent = currentUser.username;
+            
+            const roleNames = { admin: 'Admin', editor: 'Editor', viewer: 'Viewer' };
+            document.getElementById('userDisplayRole').textContent = roleNames[currentUser.role];
+            
+            if (currentUser.role === 'admin') {
+                document.getElementById('adminTabs').style.display = 'flex';
+                showTab('members');
+                renderMembers();
+                renderUsers();
+            } else if (currentUser.role === 'editor') {
+                document.getElementById('adminTabs').style.display = 'flex';
+                showTab('members');
+                renderMembers();
+            } else {
+                showTab('view');
+                renderViewMembers();
+            }
+        }
+        
+        // Tab navigation
+        function showTab(tab) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tab + 'Tab').classList.add('active');
+        }
+        
+        // Register modal
+        function showRegisterModal() {
+            document.getElementById('registerModal').classList.add('active');
+        }
+        
+        function closeRegisterModal() {
+            document.getElementById('registerModal').classList.remove('active');
+        }
+        
+        // Register new user
+        function register() {
+            const username = document.getElementById('regUsername').value.trim();
+            const password = document.getElementById('regPassword').value;
+            const role = document.getElementById('regRole').value;
+            
+            if (!username || !password) {
+                alert('Bitte alle Felder ausfüllen!');
+                return;
+            }
+            
+            if (users.find(u => u.username === username)) {
+                alert('Benutzername bereits vergeben!');
+                return;
+            }
+            
+            // First user is always admin
+            const finalRole = users.length === 0 ? 'admin' : role;
+            
+            users.push({
+                id: Date.now(),
+                username: username,
+                password: password,
+                role: finalRole
+            });
+            
+            saveData();
+            closeRegisterModal();
+            
+            if (currentUser && currentUser.role === 'admin') {
+                renderUsers();
+            } else {
+                // Auto login as new user
+                currentUser = users[users.length - 1];
+                localStorage.setItem('vatosLocosCurrentUser', JSON.stringify(currentUser));
+                showMainContent();
+            }
+        }
+        
+        // Render users
+        function renderUsers() {
+            const container = document.getElementById('usersContainer');
+            const roleNames = { admin: 'Admin', editor: 'Editor', viewer: 'Viewer' };
+            
+            container.innerHTML = users.map(user => `
+                <div class="user-row">
+                    <div class="user-details">
+                        <div class="user-name">${user.username}</div>
+                        <div class="user-role ${user.role}">${roleNames[user.role]}</div>
+                    </div>
+                    <div class="user-actions">
+                        <button class="btn-edit" onclick="openEditUser(${user.id})">Bearbeiten</button>
+                        ${users.length > 1 ? `<button class="btn-delete" onclick="deleteUser(${user.id})">Löschen</button>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // Edit user
+        function openEditUser(id) {
+            const user = users.find(u => u.id === id);
+            if (!user) return;
+            
+            document.getElementById('editUserId').value = id;
+            document.getElementById('editUserUsername').value = user.username;
+            document.getElementById('editUserRole').value = user.role;
+            document.getElementById('editUserPassword').value = '';
+            document.getElementById('editUserModal').classList.add('active');
+        }
+        
+        function closeUserModal() {
+            document.getElementById('editUserModal').classList.remove('active');
+        }
+        
+        function saveUser() {
+            const id = parseInt(document.getElementById('editUserId').value);
+            const newPassword = document.getElementById('editUserPassword').value;
+            const newRole = document.getElementById('editUserRole').value;
+            
+            const userIndex = users.findIndex(u => u.id === id);
+            if (userIndex !== -1) {
+                if (newPassword) {
+                    users[userIndex].password = newPassword;
+                }
+                users[userIndex].role = newRole;
+                saveData();
+                renderUsers();
+                closeUserModal();
+            }
+        }
+        
+        function deleteUser(id) {
+            if (users.length <= 1) {
+                alert('Du kannst den letzten Benutzer nicht löschen!');
+                return;
+            }
+            
+            if (confirm('Möchtest du diesen Benutzer wirklich löschen?')) {
+                users = users.filter(u => u.id !== id);
+                saveData();
+                renderUsers();
+            }
+        }
+        
+        // Copy link
+        function copyLink() {
+            const linkInput = document.getElementById('shareLink');
+            linkInput.select();
+            document.execCommand('copy');
+            alert('Link kopiert!');
+        }
+        
+        // Clear all data
+        function clearAllData() {
+            if (confirm('WIRKLICH alle Daten löschen? Dies kann nicht rückgängig gemacht werden!')) {
+                if (confirm('Bist du dir sicher? Alle Mitglieder und Benutzer werden gelöscht.')) {
+                    localStorage.clear();
+                    users = [];
+                    members = [];
+                    window.location.reload();
+                }
+            }
+        }
+        
+        // Render members
+        function renderMembers() {
+            const container = document.getElementById('membersContainer');
+            
+            if (members.length === 0) {
+                container.innerHTML = '<p style="color: #888; text-align: center; padding: 20px;">Noch keine Mitglieder vorhanden.</p>';
+                return;
+            }
+            
+            const canEdit = currentUser && (currentUser.role === 'admin' || currentUser.role === 'editor');
+            
+            container.innerHTML = members.map((member, index) => `
+                <div class="member-row">
+                    <div class="member-number">${index + 1}</div>
+                    <div class="member-details">
+                        <div class="member-name">${member.name}</div>
+                        <div class="member-info">
+                            <span class="member-age">Alter: ${member.age}</span>
+                            <span class="member-rank">${member.rank}</span>
+                        </div>
+                    </div>
+                    ${canEdit ? `
+                    <div class="member-actions">
+                        <button class="btn-edit" onclick="openEditMember(${member.id})">Bearbeiten</button>
+                        ${currentUser.role === 'admin' ? `<button class="btn-delete" onclick="deleteMember(${member.id})">Löschen</button>` : ''}
+                    </div>
+                    ` : ''}
+                </div>
+            `).join('');
+        }
+        
+        // Render view only members
+        function renderViewMembers() {
+            const container = document.getElementById('viewMembersContainer');
+            
+            if (members.length === 0) {
+                container.innerHTML = '<p style="color: #888; text-align: center; padding: 20px;">Noch keine Mitglieder vorhanden.</p>';
+                return;
+            }
+            
+            container.innerHTML = members.map((member, index) => `
+                <div class="member-row">
+                    <div class="member-number">${index + 1}</div>
+                    <div class="member-details">
+                        <div class="member-name">${member.name}</div>
+                        <div class="member-info">
+                            <span class="member-age">Alter: ${member.age}</span>
+                            <span class="member-rank">${member.rank}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // Add member
+        function addMember() {
+            const name = document.getElementById('memberName').value.trim();
+            const age = document.getElementById('memberAge').value;
+            const rank = document.getElementById('memberRank').value;
+            
+            if (!name || !age) {
+                alert('Bitte Name und Alter eingeben!');
+                return;
+            }
+            
+            members.push({
+                id: nextMemberId++,
+                name: name,
+                age: parseInt(age),
+                rank: rank
+            });
+            
+            document.getElementById('memberName').value = '';
+            document.getElementById('memberAge').value = '';
+            document.getElementById('memberRank').value = 'Campana';
+            
+            saveData();
+            renderMembers();
+        }
+        
+        // Open edit member
+        function openEditMember(id) {
+            const member = members.find(m => m.id === id);
+            if (!member) return;
+            
+            document.getElementById('editMemberId').value = id;
+            document.getElementById('editName').value = member.name;
+            document.getElementById('editAge').value = member.age;
+            document.getElementById('editRank').value = member.rank;
+            document.getElementById('editModal').classList.add('active');
+        }
+        
+        function closeModal() {
+            document.getElementById('editModal').classList.remove('active');
+        }
+        
+        // Save member
+        function saveMember() {
+            const id = parseInt(document.getElementById('editMemberId').value);
+            const name = document.getElementById('editName').value.trim();
+            const age = document.getElementById('editAge').value;
+            const rank = document.getElementById('editRank').value;
+            
+            if (!name || !age) {
+                alert('Bitte Name und Alter eingeben!');
+                return;
+            }
+            
+            const memberIndex = members.findIndex(m => m.id === id);
+            if (memberIndex !== -1) {
+                members[memberIndex] = { id, name, age: parseInt(age), rank };
+                saveData();
+                renderMembers();
+                closeModal();
+            }
+        }
+        
+        // Delete member
+        function deleteMember(id) {
+            if (confirm('Möchtest du dieses Mitglied wirklich löschen?')) {
+                members = members.filter(m => m.id !== id);
+                saveData();
+                renderMembers();
+            }
+        }
+        
+        // Start
+        init();
+    </script>
+</body>
+</html>
